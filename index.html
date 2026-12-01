@@ -134,15 +134,75 @@ a{color:var(--cyan)}
 </main>
 <script>
 const questions = [
- {category:"MISSION 01 / SPOT THE SCAM",question:"Which electricity message should make you suspicious?",
+ {
+category:"MISSION 01 / SPOT THE SCAM",
+question:"Which electricity message should make you suspicious?",
 detail:'A: "Dear Customer, your electricity will be disconnected tonight at 9:30 PM because your previous bill was not updated. Call 98XXX-XXXXX immediately."\n\nB: "Your monthly electricity bill of ₹1,450 is generated. View and pay securely via the official state electricity app."',
+options:[
+"Message A is suspicious",
+"Both messages are suspicious",
+"Message B is suspicious",
+"Both messages are completely unsafe"
+],
+answer:0,
+explain:"Message A uses an urgent threat and asks you to call an unknown number. Always verify electricity bills using the official electricity provider app or website."
+},
 
-B: "Your monthly electricity bill of ₹1,450 is generated.
-View and pay securely via the official state electricity app."`,
- {category:"MISSION 02 / MONEY TRAP",question:"A stranger says they are sending you ₹5,000.",detail:'They send a QR code and say: "Scan this and enter your UPI PIN to RECEIVE the money."',options:["Scan it and enter my PIN","Share my OTP","Never enter a UPI PIN to receive money","Forward the QR code"],answer:2,explain:"A UPI PIN authorises a payment. You do not need to enter it to receive money. Never approve unexpected payment requests or trust payment screenshots without checking your bank account."},
- {category:"MISSION 03 / AI VOICE TRAP",question:"A panicked caller sounds exactly like your child.",detail:'"I have had an accident! Send ₹20,000 immediately. Don\\'t tell anyone!"',options:["Transfer money immediately","Ask for a family safe word and call back","Share your bank details","Trust the voice because it sounds real"],answer:1,explain:"AI can clone voices from short audio clips. Call your family member using a known number and verify before sending money."},
- {category:"MISSION 04 / FAKE KYC ATTACK",question:"You receive a WhatsApp message asking you to install a bank KYC APK.",detail:'"Your bank account will be blocked today. Install this update immediately!"',options:["Install the APK immediately","Share the OTP","Download only from official app stores","Disable phone security"],answer:2,explain:"Fake APK files can steal SMS messages and OTPs. Use Google Play or Apple's App Store. Install phone and app security updates."},
- {category:"MISSION 05 / DIGITAL FOOTPRINT",question:"Your public social-media post shows your school badge, full name and birthday.",detail:"You also regularly use free airport and cafe Wi-Fi to access your bank account.",options:["There is no risk if the account is popular","Personal details can help scammers","Public Wi-Fi is always safe for banking","Sharing school details protects you"],answer:1,explain:"Keep profiles private, hide school badges and personal details, blur house numbers and vehicle plates, and avoid banking on public Wi-Fi."}
+{
+category:"MISSION 02 / MONEY TRAP",
+question:"A stranger says they are sending you ₹5,000.",
+detail:'They send a QR code and say: "Scan this and enter your UPI PIN to RECEIVE the money."',
+options:[
+"Scan it and enter my PIN",
+"Share my OTP",
+"Never enter a UPI PIN to receive money",
+"Forward the QR code"
+],
+answer:2,
+explain:"A UPI PIN authorises a payment. You do not need to enter it to receive money. Never approve unexpected payment requests."
+},
+
+{
+category:"MISSION 03 / AI VOICE TRAP",
+question:"A panicked caller sounds exactly like your child.",
+detail:'"I have had an accident! Send ₹20,000 immediately. Don\\'t tell anyone!"',
+options:[
+"Transfer money immediately",
+"Ask for a family safe word and call back",
+"Share your bank details",
+"Trust the voice because it sounds real"
+],
+answer:1,
+explain:"AI can clone voices from short audio clips. Call your family member using a known number and verify before sending money."
+},
+
+{
+category:"MISSION 04 / FAKE KYC ATTACK",
+question:"You receive a WhatsApp message asking you to install a bank KYC APK.",
+detail:'"Your bank account will be blocked today. Install this update immediately!"',
+options:[
+"Install the APK immediately",
+"Share the OTP",
+"Download only from official app stores",
+"Disable phone security"
+],
+answer:2,
+explain:"Fake APK files can steal SMS messages and OTPs. Use Google Play or Apple's App Store."
+},
+
+{
+category:"MISSION 05 / DIGITAL FOOTPRINT",
+question:"Your public social-media post shows your school badge, full name and birthday.",
+detail:"You also regularly use free airport and cafe Wi-Fi to access your bank account.",
+options:[
+"There is no risk if the account is popular",
+"Personal details can help scammers",
+"Public Wi-Fi is always safe for banking",
+"Sharing school details protects you"
+],
+answer:1,
+explain:"Keep profiles private, hide school badges and personal details, blur house numbers and vehicle plates, and avoid banking on public Wi-Fi."
+}
 ];
 const reactions=["Vaazhkai naa sila adigal vizha dhaan seiyum!","Enna pannaalum plan panni dhaan pananum!","Be happy, cool down, cool down, cool down!","Ippovey kanna kattudhey!"];
 let score=0,streak=0,lives=3,index=0,time=25,answered=false,timer=null;
