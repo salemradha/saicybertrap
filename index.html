@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1d">
+<title>THE CYBER TRAP | Digital Survival Arena</title>
+<style>
+:root{--bg:#070b1d;--panel:#111b35;--panel2:#192746;--cyan:#00f5ff;--purple:#b44cff;--pink:#ff3cac;--gold:#ffd166;--green:#39ff88;--red:#ff4568;--white:#f4f7ff;--muted:#aab7d4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 15% 15%,#192b50 0,transparent 38%),radial-gradient(ellipse at 85% 75%,#32134b 0,transparent 35%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 0 47%,#00f5ff08 48% 49%,transparent 50% 100%);background-size:8px 8px;opacity:.35}
+.topline{height:4px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--gold));box-shadow:0 0 18px #00f5ff88}
+.wrap{width:min(920px,94vw);margin:0 auto;padding:20px 0 32px;position:relative}
+.brand{text-align:center;letter-spacing:.16em;font-weight:900;color:var(--cyan);font-size:clamp(20px,4vw,30px);text-shadow:0 0 16px #00f5ff88;margin:8px 0 2px}
+.subtitle{text-align:center;color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.22em;margin-bottom:24px}
+h1,h2,p{margin-top:0}
+.hero{text-align:center;padding:clamp(20px,5vw,54px) 10px 18px}
+.kicker{color:var(--gold);font-weight:900;letter-spacing:.2em;font-size:12px}
+.hero h1{font-size:clamp(28px,6vw,52px);line-height:1.08;margin:12px 0;color:white;text-shadow:0 0 22px #b44cff88}
+.hero p{color:#c4cde3;font-size:clamp(14px,2.6vw,17px);line-height:1.6}
+.chips{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:22px 0}
+.chip{border:1px solid #ffffff26;background:#111b35bb;border-radius:999px;padding:8px 13px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.08em}
+.panel{background:linear-gradient(145deg,#172342f2,#0d1630f2);border:1px solid #b44cff88;border-radius:18px;box-shadow:0 0 30px #6f35b533,inset 0 0 25px #00f5ff08;padding:clamp(18px,4vw,30px);margin:18px auto}
+.panel.cyan{border-color:#00f5ff99;box-shadow:0 0 28px #00f5ff20}
+.panel h2{text-align:center;color:var(--cyan);font-size:18px;letter-spacing:.12em;margin-bottom:14px}
+.center{text-align:center}
+button{font:inherit;cursor:pointer;border:0}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:12px;background:linear-gradient(100deg,var(--cyan),#7afcff);color:#06101e;font-weight:1000;letter-spacing:.08em;box-shadow:0 0 22px #00f5ff66;transition:.18s transform,.18s box-shadow}
+.primary:hover{transform:translateY(-2px);box-shadow:0 0 30px #00f5ff99}
+.smallnote{color:var(--muted);font-size:11px;letter-spacing:.08em;margin-top:22px}
+.hidden{display:none!important}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#182744;border:1px solid #ffffff18;border-radius:12px;padding:12px 15px;margin:0 0 20px;font-size:13px;font-weight:900}
+.hud span:nth-child(1){color:var(--gold)}.hud span:nth-child(2){color:var(--pink)}.hud span:nth-child(3){color:var(--green)}
+.progress{height:6px;background:#293653;border-radius:20px;overflow:hidden;margin:0 0 20px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .3s}
+.mission{text-align:center;color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.16em}
+.category{text-align:center;color:var(--purple);font-size:12px;font-weight:900;letter-spacing:.12em;margin:7px 0 14px}
+.question{font-size:clamp(19px,3.5vw,26px);font-weight:900;line-height:1.25;text-align:center;margin:0 0 14px}
+.detail{white-space:pre-line;text-align:center;color:#c1cce4;line-height:1.55;font-size:clamp(13px,2.4vw,15px);overflow-wrap:anywhere}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.option{min-height:76px;text-align:left;padding:15px;border-radius:13px;background:linear-gradient(145deg,#1a294a,#111b35);border:1px solid #ffffff26;color:var(--white);font-weight:750;line-height:1.35;transition:.16s}
+.option b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#00f5ff18;color:var(--cyan);margin-right:8px}
+.option:nth-child(2){border-color:#b44cff77}.option:nth-child(3){border-color:#ffd16677}.option:nth-child(4){border-color:#ff3cac77}
+.option:hover:not(:disabled){transform:translateY(-2px);background:#26385e;box-shadow:0 0 16px #00f5ff24}
+.option:disabled{cursor:default;opacity:.8}
+.option.correct{border:2px solid var(--green);background:#123a31}
+.option.wrong{border:2px solid var(--red);background:#401d32}
+.timerline{display:flex;justify-content:space-between;color:var(--gold);font-size:12px;font-weight:900;margin:19px 0 7px}
+.timerbar{height:10px;border-radius:20px;background:#26314c;overflow:hidden}
+.timerbar div{height:100%;width:100%;background:var(--cyan);transition:width 1s linear}
+.feedback{text-align:center;padding:18px 4px}
+.feedback .headline{font-size:clamp(23px,5vw,34px);font-weight:1000;margin:8px 0;color:var(--green);text-shadow:0 0 18px #39ff8855}
+.feedback .result{font-weight:900;letter-spacing:.12em}
+.explain{color:#e0e7f7;line-height:1.6;font-size:15px}
+.scorebig{font-size:24px;color:var(--gold);font-weight:1000}
+.rank{font-size:clamp(28px,6vw,42px);font-weight:1000;text-shadow:0 0 20px #ffd16655}
+.footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-top:20px}
+a{color:var(--cyan)}
+@media(max-width:600px){.wrap{width:min(94vw,520px);padding-top:12px}.options{grid-template-columns:1fr;gap:9px}.option{min-height:58px;padding:13px}.hud{font-size:12px}.panel{padding:18px 14px}.hero{padding-top:25px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<main class="wrap">
+  <div class="brand">⚡ THE CYBER TRAP ⚡</div>
+  <div class="subtitle">THE DIGITAL SURVIVAL ARENA</div>
+
+  <section id="intro">
+    <div class="hero">
+      <div class="kicker">WELCOME, CYBER DEFENDER</div>
+      <h1>ENTER THE<br>CYBER ARENA</h1>
+      <p>Are you smart enough to beat the scam?<br>Identify the traps. Outsmart the scammers.</p>
+      <div class="chips"><span class="chip">5 MISSIONS</span><span class="chip">4 CHOICES</span><span class="chip">25 SECONDS EACH</span></div>
+    </div>
+    <div class="panel center">
+      <h2>YOUR MISSION</h2>
+      <p>Protect your money, identity and family.<br>Think before you click. Think before you pay.</p>
+      <p class="smallnote">100 POINTS PER CORRECT ANSWER · STREAK BONUS</p>
+    </div>
+    <div class="center"><button class="primary" id="start">▶ START MISSION</button></div>
+    <div class="footer">STOP · THINK · VERIFY</div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="hud"><span id="score">SCORE 0</span><span id="lives">LIVES ♥ ♥ ♥</span><span id="streak">STREAK ×0</span></div>
+    <div class="progress"><div id="progress"></div></div>
+    <div class="mission" id="mission">MISSION 1 / 5</div>
+    <div class="category" id="category"></div>
+    <div class="panel cyan">
+      <div class="question" id="question"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+    <div class="options" id="options"></div>
+    <div class="timerline"><span id="timerlabel">TIME LEFT</span><span id="time">25</span></div>
+    <div class="timerbar"><div id="timerfill"></div></div>
+    <div class="footer">CHOOSE WISELY. EVERY SECOND COUNTS.</div>
+  </section>
+
+  <section id="feedback" class="hidden">
+    <div class="panel feedback">
+      <div class="kicker">CYBER INTELLIGENCE REPORT</div>
+      <div class="headline" id="feedbacktitle"></div>
+      <p class="result" id="feedbackresult"></p>
+      <h2>CYBER INTELLIGENCE UNLOCKED</h2>
+      <p class="explain" id="explanation"></p>
+      <div class="scorebig" id="scoreafter"></div>
+    </div>
+    <div class="center"><button class="primary" id="next">NEXT MISSION →</button></div>
+    <div class="footer">STOP · THINK · VERIFY</div>
+  </section>
+
+  <section id="final" class="hidden">
+    <div class="hero">
+      <div class="kicker">THE ARENA HAS SPOKEN</div>
+      <h1>🏆 MISSION COMPLETE 🏆</h1>
+      <div class="rank" id="rank"></div>
+      <p id="rankmessage"></p>
+    </div>
+    <div class="panel center">
+      <div class="scorebig" id="finalscore"></div>
+      <p>STOP · THINK · VERIFY · REPORT</p>
+    </div>
+    <div class="panel">
+      <h2>REMEMBER THESE SAFETY RULES</h2>
+      <p>• Never share your UPI PIN or OTP.</p>
+      <p>• Verify urgent calls with a known number or family safe word.</p>
+      <p>• Install apps only from official app stores.</p>
+      <p>• Avoid banking on public Wi-Fi. Keep personal details private.</p>
+      <p>• Financial cyber fraud? Call <strong style="color:var(--gold)">1930</strong> immediately or visit <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+    <div class="center"><button class="primary" id="again">↻ PLAY AGAIN</button></div>
+  </section>
+</main>
+<script>
+const questions = [
+ {
+category:"MISSION 01 / SPOT THE SCAM",
+question:"Which electricity message should make you suspicious?",
+detail:'A: "Dear Customer, your electricity will be disconnected tonight at 9:30 PM because your previous bill was not updated. Call 98XXX-XXXXX immediately."\n\nB: "Your monthly electricity bill of ₹1,450 is generated. View and pay securely via the official state electricity app."',
+options:[
+"Message A is suspicious",
+"Both messages are suspicious",
+"Message B is suspicious",
+"Both messages are completely unsafe"
+],
+answer:0,
+explain:"Message A uses an urgent threat and asks you to call an unknown number. Always verify electricity bills using the official electricity provider app or website."
+},
+
+{
+category:"MISSION 02 / MONEY TRAP",
+question:"A stranger says they are sending you ₹5,000.",
+detail:'They send a QR code and say: "Scan this and enter your UPI PIN to RECEIVE the money."',
+options:[
+"Scan it and enter my PIN",
+"Share my OTP",
+"Never enter a UPI PIN to receive money",
+"Forward the QR code"
+],
+answer:2,
+explain:"A UPI PIN authorises a payment. You do not need to enter it to receive money. Never approve unexpected payment requests."
+},
+
+{
+category:"MISSION 03 / AI VOICE TRAP",
+question:"A panicked caller sounds exactly like your child.",
+detail:`"I have had an accident! Send ₹20,000 immediately. Don't tell anyone!"`, 
+options:[
+"Transfer money immediately",
+"Ask for a family safe word and call back",
+"Share your bank details",
+"Trust the voice because it sounds real"
+],
+answer:1,
+explain:"AI can clone voices from short audio clips. Call your family member using a known number and verify before sending money."
+},
+
+{
+category:"MISSION 04 / FAKE KYC ATTACK",
+question:"You receive a WhatsApp message asking you to install a bank KYC APK.",
+detail:'"Your bank account will be blocked today. Install this update immediately!"',
+options:[
+"Install the APK immediately",
+"Share the OTP",
+"Download only from official app stores",
+"Disable phone security"
+],
+answer:2,
+explain:"Fake APK files can steal SMS messages and OTPs. Use Google Play or Apple's App Store."
+},
+
+{
+category:"MISSION 05 / DIGITAL FOOTPRINT",
+question:"Your public social-media post shows your school badge, full name and birthday.",
+detail:"You also regularly use free airport and cafe Wi-Fi to access your bank account.",
+options:[
+"There is no risk if the account is popular",
+"Personal details can help scammers",
+"Public Wi-Fi is always safe for banking",
+"Sharing school details protects you"
+],
+answer:1,
+explain:"Keep profiles private, hide school badges and personal details, blur house numbers and vehicle plates, and avoid banking on public Wi-Fi."
+}
+];
+const reactions=["Vaazhkai naa sila adigal vizha dhaan seiyum!","Enna pannaalum plan panni dhaan pananum!","Be happy, cool down, cool down, cool down!","Ippovey kanna kattudhey!"];
+let score=0,streak=0,lives=3,index=0,time=25,answered=false,timer=null;
+const $=id=>document.getElementById(id);
+function show(id){["intro","game","feedback","final"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function beep(correct){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const notes=correct?[660,880,1100,1320]:[220,170];notes.forEach((n,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=n;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.13);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.13+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.13+.12);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.13);o.stop(ctx.currentTime+i*.13+.14);});setTimeout(()=>ctx.close(),1000);}catch(e){}}
+function start(){score=0;streak=0;lives=3;index=0;renderQuestion();}
+function renderQuestion(){clearInterval(timer);answered=false;time=25;const q=questions[index];show("game");$("score").textContent="SCORE "+score;$("lives").textContent="LIVES "+("♥ ".repeat(lives));$("streak").textContent="STREAK ×"+streak;$("progress").style.width=(index/questions.length*100)+"%";$("mission").textContent=`MISSION ${index+1} / ${questions.length}`;$("category").textContent=q.category;$("question").textContent=q.question;$("detail").textContent=q.detail;$("time").textContent=time;$("timerfill").style.width="100%";$("timerfill").style.background="var(--cyan)";
+const area=$("options");area.innerHTML="";q.options.forEach((option,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML=`<b>${String.fromCharCode(65+i)}</b>${option}`;b.addEventListener("click",()=>answer(i));area.appendChild(b);});timer=setInterval(()=>{if(answered)return;time--;$("time").textContent=time;$("timerfill").style.width=(time/25*100)+"%";if(time<=5){$("timerfill").style.background="var(--red)";}if(time<=0)answer(-1);},1000);}
+function answer(choice){if(answered)return;answered=true;clearInterval(timer);const q=questions[index],correct=choice===q.answer;document.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong");});if(correct){score+=100;streak++;if(streak>=2)score+=50;beep(true);}else{streak=0;lives=Math.max(0,lives-1);beep(false);}setTimeout(()=>{show("feedback");$("feedbacktitle").textContent=correct?"⚡ CYBER DEFENDER! ⚡":(choice===-1?"TIME'S UP!":reactions[Math.floor(Math.random()*reactions.length)]);$("feedbacktitle").style.color=correct?"var(--green)":"var(--red)";$("feedbackresult").textContent=correct?"CORRECT ANSWER!":(choice===-1?"TIME RAN OUT":"NOT QUITE! LEARN FROM THE TRAP.");$("explanation").textContent=q.explain;$("scoreafter").textContent="YOUR SCORE: "+score;$("next").textContent=index===questions.length-1?"VIEW FINAL CHAMPION RESULT →":"NEXT MISSION →";},450);}
+function next(){index++;if(index<questions.length)renderQuestion();else finalScreen();}
+function finalScreen(){show("final");let rank,message;if(score>=650){rank="CYBER LEGEND";message="Outstanding! You can spot the traps.";}else if(score>=450){rank="CYBER GUARDIAN";message="Excellent work. Stay alert online.";}else{rank="ROOKIE DEFENDER";message="Keep learning. Become scam smart!";}$("rank").textContent=rank;$("rankmessage").textContent=message;$("finalscore").textContent=`FINAL SCORE: ${score} / 700`;}
+$("start").addEventListener("click",start);$("next").addEventListener("click",next);$("again").addEventListener("click",start);
+</script>
+</body>
+</html>
